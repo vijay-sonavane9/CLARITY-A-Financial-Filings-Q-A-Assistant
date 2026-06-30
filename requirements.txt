@@ -1,0 +1,36 @@
+# ----- Core web framework -----
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+
+# ----- Config -----
+python-dotenv==1.0.1
+pydantic==2.10.4
+pydantic-settings==2.7.0
+
+# ----- LLM (Groq, free tier) -----
+groq==0.13.1
+
+# ----- Embeddings (local, free) -----
+sentence-transformers==3.3.1
+
+# ----- Vector store -----
+chromadb==0.5.23
+
+# ----- Hybrid search (keyword) -----
+rank-bm25==0.2.2
+
+# ----- SEC EDGAR ingestion + HTML parsing -----
+requests==2.32.3
+beautifulsoup4==4.12.3
+lxml==5.3.0
+
+# ----- Evaluation (RAGAS wired to Groq + local HF embeddings, no OpenAI) -----
+ragas==0.2.9
+datasets==3.2.0
+langchain-groq==0.2.1
+langchain-huggingface==0.1.2
+
+# ----- Utilities -----
+numpy==1.26.4
+tqdm==4.67.1

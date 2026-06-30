@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clarity — Financial Filings Q&A</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">C</div>
+        <div class="brand-text">
+          <h1>Clarity</h1>
+          <span>Financial Filings Q&amp;A</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Filter by company</div>
+        <select id="ticker-select">
+          <option value="">All indexed companies</option>
+        </select>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">Add a company</div>
+        <p class="panel-hint">Fetch &amp; index any US-listed company's latest 10-K from SEC EDGAR.</p>
+        <div class="ingest-row">
+          <input id="ingest-ticker" type="text" placeholder="e.g. AAPL" maxlength="6" />
+          <button id="ingest-btn">Index</button>
+        </div>
+        <div id="ingest-status" class="ingest-status"></div>
+      </div>
+
+      <div class="panel companies-panel">
+        <div class="panel-title">Indexed companies</div>
+        <ul id="company-list" class="company-list"></ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <div id="status-dot" class="status-dot"></div>
+        <span id="status-text">Connecting…</span>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="main-header">
+        <div>
+          <h2 id="active-scope">Ask about any indexed filing</h2>
+          <p class="subtitle">Answers are grounded in SEC filings with inline citations.</p>
+        </div>
+        <div class="model-badge" id="model-badge">—</div>
+      </header>
+
+      <section id="chat" class="chat">
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon">📊</div>
+          <h3>Ask a question about a company's filings</h3>
+          <p>Try one of these to get started:</p>
+          <div class="suggestions" id="suggestions">
+            <button class="suggestion" data-q="What are the company's main business segments?">Main business segments?</button>
+            <button class="suggestion" data-q="What are the key risk factors disclosed?">Key risk factors?</button>
+            <button class="suggestion" data-q="How does the company describe its revenue?">Revenue overview?</button>
+            <button class="suggestion" data-q="What does the company say about competition?">Competition?</button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="composer">
+        <form id="ask-form">
+          <input
+            id="question-input"
+            type="text"
+            placeholder="Ask a question about the filings…"
+            autocomplete="off"
+          />
+          <button id="ask-btn" type="submit">
+            <span class="btn-label">Ask</span>
+          </button>
+        </form>
+        <p class="disclaimer">Clarity answers only from indexed SEC filings and cites its sources. Not financial advice.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>

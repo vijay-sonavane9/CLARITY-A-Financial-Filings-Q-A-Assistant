@@ -1,0 +1,26 @@
+# Secrets
+.env
+
+# Data: downloaded filings + Chroma vector store
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Model / HF cache
+.cache/
+*.pkl
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Logs
+*.log
